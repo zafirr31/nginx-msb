@@ -1,0 +1,20 @@
+# Egress destinations nginx is allowed to reach.
+#
+# Everything else is denied. Only private destinations and the host are
+# accepted; public internet, cloud metadata, link-local, and the guest's own
+# loopback are not.
+#
+# One destination and one port per entry. TCP is the default; prefix an entry
+# with `udp://` for UDP. Duplicate entries for multiple ports.
+#
+# Examples:
+#   "host:3000"                 host service on 127.0.0.1:3000
+#   "host:5432"                 another host service
+#   "192.168.1.10:8080"         one private address
+#   "192.168.1.0/24:9000"       one private subnet, one port
+#   "private:6379"              any RFC1918/ULA/CGNAT address, port 6379
+#   "[fd00::10]:8080"           private IPv6 address
+#   "udp://192.168.1.10:514"    UDP instead of TCP
+#
+# IPv6 addresses must be wrapped in brackets.
+allowed_egress = []

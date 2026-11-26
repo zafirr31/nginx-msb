@@ -1,0 +1,17 @@
+[package]
+name = "nginx-msb"
+version = "0.0.1"
+edition = "2026"
+publish = false
+
+[[bin]]
+name = "nginx-msb"
+path = "src/main.rs"
+
+[dependencies]
+ipnetwork = "0.21"
+libc = "0.2"
+microsandbox = { version = "=0.7.16", default-features = false, features = ["local", "net"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time"] }
+toml = "0.8"
